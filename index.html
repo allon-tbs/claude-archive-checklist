@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Account Archive Checklist</title>
+<style>
+  :root {
+    --emerald: #005a3d;
+    --bottle: #063222;
+    --pale: #b9e4d4;
+    --beige: #F5F0E8;
+    --charcoal: #2E2E2E;
+    --light-gray: #f7f5f2;
+    --border: #e0ddd8;
+    --success: #16a34a;
+    --warning: #d97706;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--beige);
+    color: var(--charcoal);
+    line-height: 1.6;
+    padding: 2rem;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .header {
+    background: linear-gradient(135deg, var(--bottle), var(--emerald));
+    color: white;
+    padding: 2rem 2.5rem;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .header h1 {
+    font-family: 'Georgia', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .header p {
+    opacity: 0.85;
+    font-size: 0.9rem;
+  }
+
+  .progress-bar {
+    background: rgba(255,255,255,0.2);
+    height: 8px;
+    border-radius: 4px;
+    margin-top: 1rem;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    background: var(--pale);
+    height: 100%;
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .progress-text {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-top: 0.4rem;
+    text-align: right;
+  }
+
+  .body-content {
+    background: white;
+    border-radius: 0 0 16px 16px;
+    padding: 2rem 2.5rem 2.5rem;
+    border: 1px solid var(--border);
+    border-top: none;
+  }
+
+  .intro {
+    background: var(--light-gray);
+    border-left: 4px solid var(--emerald);
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+  }
+
+  .section {
+    margin-bottom: 2rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .section-number {
+    background: var(--emerald);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .section h2 {
+    font-family: 'Georgia', serif;
+    font-size: 1.15rem;
+    color: var(--bottle);
+  }
+
+  .section-desc {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 0.75rem;
+    margin-left: 2.4rem;
+  }
+
+  .priority {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  .priority.high {
+    background: #fef2f2;
+    color: #dc2626;
+  }
+
+  .priority.medium {
+    background: #fffbeb;
+    color: var(--warning);
+  }
+
+  .priority.low {
+    background: #f0fdf4;
+    color: var(--success);
+  }
+
+  .task-list {
+    list-style: none;
+    margin-left: 2.4rem;
+  }
+
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.35rem;
+    transition: background 0.2s;
+  }
+
+  .task-item:hover {
+    background: var(--light-gray);
+  }
+
+  .task-item input[type="checkbox"] {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--emerald);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .task-content {
+    flex: 1;
+  }
+
+  .task-title {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--charcoal);
+  }
+
+  .task-item.checked .task-title {
+    text-decoration: line-through;
+    color: #999;
+  }
+
+  .task-steps {
+    font-size: 0.82rem;
+    color: #666;
+    margin-top: 0.3rem;
+  }
+
+  .task-steps ol {
+    margin-left: 1.2rem;
+    margin-top: 0.2rem;
+  }
+
+  .task-steps ol li {
+    margin-bottom: 0.15rem;
+  }
+
+  .task-steps code {
+    background: #f1f0ed;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    font-family: 'SF Mono', 'Consolas', monospace;
+  }
+
+  .save-as {
+    font-size: 0.78rem;
+    color: var(--emerald);
+    font-weight: 600;
+    margin-top: 0.25rem;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.5rem 0;
+  }
+
+  .done-section {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--light-gray);
+    border-radius: 12px;
+    margin-top: 1.5rem;
+    display: none;
+  }
+
+  .done-section.visible {
+    display: block;
+  }
+
+  .done-section h3 {
+    color: var(--emerald);
+    font-family: 'Georgia', serif;
+    margin-bottom: 0.3rem;
+  }
+
+  .done-section p {
+    font-size: 0.88rem;
+    color: #666;
+  }
+
+  .folder-structure {
+    background: var(--bottle);
+    color: var(--pale);
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 0.78rem;
+    line-height: 1.7;
+    margin: 1rem 0 1.5rem 2.4rem;
+    overflow-x: auto;
+  }
+
+  .folder-structure .folder { color: #fbbf24; }
+  .folder-structure .file { color: var(--pale); }
+
+  .warning-box {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    font-size: 0.82rem;
+    color: #92400e;
+    margin: 0.75rem 0 0.75rem 2.4rem;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .header { border-radius: 0; }
+    .body-content { border-radius: 0; border: none; }
+    .task-item:hover { background: transparent; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>Claude Account Archive Checklist</h1>
+    <p>Personal account data to save before downgrading to Free tier</p>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText">0 of 12 completed</div>
+  </div>
+
+  <div class="body-content">
+
+    <div class="intro">
+      <strong>Before you begin:</strong> Save all archived items to a dedicated OneDrive folder. Suggested structure below. Do each section in order — some items reference others.
+    </div>
+
+    <!-- Folder structure -->
+    <div class="folder-structure">
+      <span class="folder">Claude-Account-Archive/</span><br>
+      &nbsp;&nbsp;<span class="folder">01-Memory/</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">claude-memory.md</span><br>
+      &nbsp;&nbsp;<span class="folder">02-Custom-Instructions/</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">custom-instructions.md</span><br>
+      &nbsp;&nbsp;<span class="folder">03-Projects/</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="folder">{project-name}/</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="file">system-prompt.md</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="file">knowledge-files/</span><br>
+      &nbsp;&nbsp;<span class="folder">04-Conversations/</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">claude-export.zip</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">key-conversations.md</span><br>
+      &nbsp;&nbsp;<span class="folder">05-Artifacts/</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">{artifact-name}.html</span><br>
+      &nbsp;&nbsp;<span class="folder">06-Skills/</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">*.zip</span><br>
+      &nbsp;&nbsp;<span class="folder">07-Connectors/</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">connector-list.md</span><br>
+    </div>
+
+    <!-- Section 1: Memory -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">1</div>
+        <h2>Memory <span class="priority high">High Priority</span></h2>
+      </div>
+      <p class="section-desc">Months of accumulated context about TBS, your workflows, and preferences. Hardest to recreate.</p>
+
+      <ul class="task-list">
+        <li class="task-item">
+          <input type="checkbox" onchange="updateProgress(this)">
+          <div class="task-content">
+            <div class="task-title">Export full memory contents</div>
+            <div class="task-steps">
+              <ol>
+                <li>Go to <code>claude.ai</code> &rarr; click your initials (bottom-left)</li>
+                <li>Select <strong>Settings</strong> &rarr; <strong>Privacy</strong></li>
+                <li>Under "Claude's memory", click <strong>Manage</strong></li>
+                <li>Select all memory entries — copy the full text</li>
+                <li>Paste into a text file</li>
+              </ol>
+            </div>
+            <div class="save-as">Save as: 01-Memory/claude-memory.md</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Section 2: Custom Instructions -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">2</div>
+        <h2>Custom Instructions <span class="priority high">High Priority</span></h2>
+      </div>
+      <p class="section-desc">Your personal system-level instructions that shape every Claude response.</p>
+
+      <ul class="task-list">
+        <li class="task-item">
+          <input type="checkbox" onchange="updateProgress(this)">
+          <div class="task-content">
+            <div class="task-title">Copy custom instructions</div>
+            <div class="task-steps">
+              <ol>
+                <li>Go to <strong>Settings</strong> &rarr; <strong>Profile</strong></li>
+                <li>Find the "Custom instructions" text area</li>
+                <li>Select all text &rarr; copy</li>
+                <li>Paste into a text file</li>
+              </ol>
+            </div>
+            <div class="save-as">Save as: 02-Custom-Instructions/custom-instructions.md</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Section 3: Projects -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">3</div>
+        <h2>Projects <span class="priority high">High Priority</span></h2>
+      </div>
+      <p class="section-desc">Each project has a system prompt and uploaded knowledge files. Archive both.</p>
+
+      <ul class="task-list">
+        <li class="task-item">
+          <input type="checkbox" onchange="updateProgress(this)">
+          <div class="task-content">
+            <div class="task-title">List all projects</div>
+            <div class="task-steps">
+              <ol>
+                <li>Click <strong>Projects</strong> in the left sidebar</li>
+                <li>Note down every project name</li>
+                <li>Create a subfolder for each project under <code>03-Projects/</code></li>
+              </ol>
+            </div>
+          </div>
+        </li>
+
+        <li class="task-item">
+          <input type="checkbox" onchange="updateProgress(this)">
+          <div class="task-content">
+            <div class="task-title">Archive each project's system prompt</div>
+            <div class="task-steps">
+              <ol>
+                <li>Open a project &rarr; click the project name or settings icon</li>
+                <li>Copy the full "Project instructions" text</li>
+                <li>Paste into a text file in that project's folder</li>
+                <li>Repeat for every project</li>
+              </ol>
+            </div>
+            <div class="save-as">Save as: 03-Projects/{project-name}/system-prompt.md</div>
+          </div>
+        </li>
+
+        <li class="task-item">
+          <input type="checkbox" onchange="updateProgress(this)">
+          <div class="task-content">
+            <div class="task-title">Download each project's knowledge files</div>
+            <div class="task-steps">
+              <ol>
+                <li>In the project settings, find the "Knowledge" section</li>
+                <li>Download each uploaded file (PDFs, docs, images, etc.)</li>
+                <li>Save into a <code>knowledge-files/</code> subfolder</li>
+                <li>Repeat for every project</li>
+              </ol>
+            </div>
+            <div class="save-as">Save as: 03-Projects/{project-name}/knowledge-files/</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Section 4: Conversations -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">4</div>
+        <h2>Conversations <span class="priority medium">Medium Priority</span></h2>
+      </div>
+      <p class="section-desc">Full chat export is JSON — not human-readable, but complete. Optionally save key threads separately.</p>
+
+      <ul class="task-list">
+        <li class="task-item">
+          <input type="checkbox" onchange="updateProgress(this)">
+          <div class="task-content">
+            <div class="task-title">Request full data export</div>
+            <div class="task-steps">
+              <ol>
+                <li>Go to <strong>Settings</strong> &rarr; <strong>Privacy</strong></li>
+                <li>Click <strong>Export data</strong></li>
+                <li>Wait for the email with the download link (may take a few minutes)</li>
+                <li>Download the ZIP file within 24 hours (link expires)</li>
+              </ol>
+            </div>
+            <div class="save-as">Save as: 04-Conversations/claude-export.zip</div>
+          </div>
+        </li>
+
+        <li class="task-item">
+          <input type="checkbox" onchange="updateProgress(this)">
+          <div class="task-content">
+            <div class="task-title">Save key conversation threads (optional)</div>
+            <div class="task-steps">
+              <ol>
+                <li>Open conversations with important outputs (strategies, decisions, code)</li>
+                <li>Copy the relevant portions into a markdown file</li>
+                <li>Label each with the conversation title and date</li>
+              </ol>
+            </div>
+            <div class="save-as">Save as: 04-Conversations/key-conversations.md</div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="warning-box">
+        <strong>Note:</strong> The export ZIP contains JSON files. The data is complete but not easy to browse. If there are specific conversations with critical outputs, manually copy those before relying solely on the export.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Section 5: Artifacts -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">5</div>
+        <h2>Artifacts <span class="priority medium">Medium Priority</span></h2>
+      </div>
+      <p class="section-desc">Standalone HTML tools, calculators, reports, and code outputs created in conversations.</p>
+
+      <ul class="task-list">
+        <li class="task-item">
+          <input type="checkbox" onchange="updateProgress(this)">
+          <div class="task-content">
+            <div class="task-title">Download important artifacts</div>
+            <div class="task-steps">
+              <ol>
+                <li>Scroll through your recent conversations for artifacts you've built</li>
+                <li>For each artifact, click the <strong>download</strong> or <strong>copy code</strong> button</li>
+                <li>Save HTML artifacts as <code>.html</code> files, React as <code>.jsx</code>, code as appropriate extensions</li>
+                <li>Key items to look for: branded HTML documents, playbooks, PQP chart tools, campaign reports, any interactive tools</li>
+              </ol>
+            </div>
+            <div class="save-as">Save as: 05-Artifacts/{descriptive-name}.html</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Section 6: Skills -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">6</div>
+        <h2>Skills <span class="priority low">Already Done</span></h2>
+      </div>
+      <p class="section-desc">All custom skills have been packaged and copied to the Team account.</p>
+
+      <ul class="task-list">
+        <li class="task-item">
+          <input type="checkbox" onchange="updateProgress(this)" checked>
+          <div class="task-content">
+            <div class="task-title">Skills packaged and transferred</div>
+            <div class="task-steps">
+              Completed: tbs-case-processor, tbs-claims-processor, tbs-marketing, tbs-brand, tbs-ad-spend-report, tbs-monthly-report, vercel-react-best-practices, web-design-guidelines, seo-image-renamer
+            </div>
+            <div class="save-as">Backup copies: 06-Skills/*.zip</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Section 7: Connectors -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">7</div>
+        <h2>Connectors & Settings <span class="priority low">Low Priority</span></h2>
+      </div>
+      <p class="section-desc">Quick to recreate, but worth noting which services were connected.</p>
+
+      <ul class="task-list">
+        <li class="task-item">
+          <input type="checkbox" onchange="updateProgress(this)">
+          <div class="task-content">
+            <div class="task-title">Document connected services</div>
+            <div class="task-steps">
+              <ol>
+                <li>Go to <strong>Settings</strong> &rarr; <strong>Capabilities</strong> (or <strong>Connected apps</strong>)</li>
+                <li>Note which connectors are active (Google Drive, Gmail, Slack, etc.)</li>
+                <li>Note any specific configuration (e.g. which Slack workspaces, which Drive folders)</li>
+                <li>Save as a simple list</li>
+              </ol>
+            </div>
+            <div class="save-as">Save as: 07-Connectors/connector-list.md</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Final step -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number" style="background: var(--warning);">!</div>
+        <h2>Final Step: Cancel Max Subscription</h2>
+      </div>
+      <p class="section-desc">Only do this after all items above are archived.</p>
+
+      <ul class="task-list">
+        <li class="task-item">
+          <input type="checkbox" onchange="updateProgress(this)">
+          <div class="task-content">
+            <div class="task-title">Cancel Max subscription (do NOT migrate)</div>
+            <div class="task-steps">
+              <ol>
+                <li>Verify all archive folders are saved in OneDrive</li>
+                <li>Go to <strong>Settings</strong> &rarr; <strong>Billing</strong></li>
+                <li>Click <strong>Cancel subscription</strong></li>
+                <li><strong>Do NOT</strong> use the "Bring your data" migration option</li>
+                <li>Your account downgrades to Free — all data stays intact but dormant</li>
+              </ol>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="warning-box">
+        <strong>Important:</strong> Do not click "Bring your data with you" during cancellation or Team setup. That triggers a one-way migration. Just cancel the subscription normally.
+      </div>
+    </div>
+
+    <!-- Completion message -->
+    <div class="done-section" id="doneSection">
+      <h3>Archive Complete</h3>
+      <p>All items archived. You can safely cancel your Max subscription now.<br>Your personal account data remains on the Free tier if you ever need to re-subscribe.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const totalTasks = 12;
+
+  function updateProgress(checkbox) {
+    const item = checkbox.closest('.task-item');
+    if (checkbox.checked) {
+      item.classList.add('checked');
+    } else {
+      item.classList.remove('checked');
+    }
+
+    const checked = document.querySelectorAll('.task-item input[type="checkbox"]:checked').length;
+    const pct = Math.round((checked / totalTasks) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = checked + ' of ' + totalTasks + ' completed';
+
+    const done = document.getElementById('doneSection');
+    if (checked === totalTasks) {
+      done.classList.add('visible');
+    } else {
+      done.classList.remove('visible');
+    }
+  }
+
+  // Initialize on load (for the pre-checked skills item)
+  window.addEventListener('DOMContentLoaded', () => {
+    const checked = document.querySelectorAll('.task-item input[type="checkbox"]:checked').length;
+    const pct = Math.round((checked / totalTasks) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = checked + ' of ' + totalTasks + ' completed';
+  });
+</script>
+</body>
+</html>
